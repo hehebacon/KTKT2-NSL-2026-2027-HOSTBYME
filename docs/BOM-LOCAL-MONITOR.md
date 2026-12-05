@@ -35,14 +35,29 @@ The component choices carried forward from the previous design discussion are ES
 - A USB 5 V adapter and a small enclosure were present in the earlier planning BOM, but no verified Shopee price was captured for them; they are therefore not included in this Shopee subtotal. Check the board maker's power-input requirements before choosing a supply.
 - Leave the remaining budget uncommitted until the exact ESP32-S3 variant, camera, and module compatibility are verified.
 
-## 3. What the sketch establishes
+## 3. Proposed folding-mechanism concept — not yet priced
+
+The latest concept discussion proposes **five servo-operated mechanisms**, but this is a conceptual count only and is not part of the desk-monitor purchase cart:
+
+| Conceptual mechanism | Proposed quantity | Status |
+|---|---:|---|
+| Folding sections of the airframe (exact sections not yet mapped from the sketch) | 4 | Function and geometry need a clearly annotated drawing |
+| Folding antenna mount | 1 | Antenna type and manufacturer's mounting/orientation requirements are unknown |
+| Camera pan/tilt servo | 0 | Camera is currently treated as fixed |
+| Cooling fan | 1 (optional) | Separate from the servo count; include only if thermal measurements justify it |
+
+**No servo model, torque rating, voltage, power supply, linkage, hinge, or actuator-control firmware is selected here.** The sketch does not yet identify which four parts are intended to fold, and the antenna model is unknown. Choosing actuators before those facts are documented would create a misleading purchase list.
+
+For now, keep this as a non-operational design note and a desk-based visual simulation task. The existing firmware remains monitor-only: no servo outputs, no actuator endpoints, and no automatic folding commands. Any future physical mechanism review must be separate from flight operation and reviewed by a qualified adult.
+
+## 4. What the sketch establishes
 
 - The concept is a **four-motor layout**, with four arm/mount positions visible around the central body.
 - The drawing includes a central electronics/body area, separate component-layout sketches, and front/side-like enclosure views.
 - The sketch has several circular symbols, but their exact functions are **not identified**. They may represent different component types; do not infer a symbol-to-part mapping without a legend.
 - The sketch is conceptual and does not yet provide a confirmed dimensioned drawing, component model numbers, wiring diagram, or mass budget.
 
-## 4. Purchase checks
+## 5. Purchase checks
 
 1. Open each Shopee link and confirm the seller, selected variant, pack quantity, stock, shipping, and final cart price.
 2. For the ESP32-S3 listing, select **N16R8 + OV2640** specifically; the lowest displayed price may belong to another variant.
@@ -51,11 +66,11 @@ The component choices carried forward from the previous design discussion are ES
 5. Ask a responsible adult to review seller reliability and electrical compatibility before ordering.
 6. Keep bench tests low-voltage and desk-based; no propellers or propulsion parts are part of this BOM.
 
-## 5. Items not included
+## 6. Items not included
 
-This bench BOM does not specify or price motors, ESCs, propellers, flight batteries, chargers, flight controllers, RC equipment, aircraft frame, or payload mechanisms. It is not a purchase-ready aircraft BOM. The optional DS18B20 is also excluded from the subtotal.
+This bench BOM does not specify or price motors, ESCs, propellers, flight batteries, chargers, flight controllers, RC equipment, aircraft frame, or payload mechanisms. It is not a purchase-ready aircraft BOM. The optional DS18B20 is also excluded from the subtotal. The five conceptual servo mechanisms above are not selected, priced, or approved for physical integration.
 
-## 6. Acceptance checklist
+## 7. Acceptance checklist
 
 - [ ] Exact ESP32-S3 board model and revision recorded.
 - [ ] Shopee variant confirms N16R8 and OV2640.
@@ -65,3 +80,4 @@ This bench BOM does not specify or price motors, ESCs, propellers, flight batter
 - [ ] Camera initialization remains disabled until the exact board pin map is confirmed.
 - [ ] Unknown sensor values are shown as unavailable, not fabricated.
 - [ ] No flight-control, motor, arming, or actuation route exists.
+- [ ] Folding-mechanism sketch labels all four proposed folding sections and the antenna type before any actuator purchasing discussion.
