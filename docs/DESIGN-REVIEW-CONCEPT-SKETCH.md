@@ -57,3 +57,15 @@ This concept review does not validate flight dynamics, structural strength, prop
 ## 7. Current conclusion
 
 The design baseline is now: four-motor concept; manually handled folding parts and antenna; fixed OV2640 camera with a manual cover; zero servos; optional fan; BME680 + MPU6050 + INA219 monitoring sensors; ESP32-S3 local read-only monitor. The remaining work is to document exact dimensions, label the sketch, verify module variants and complete desk validation. The aircraft-specific propulsion and flight-system BOM remains intentionally unselected.
+
+
+## 8. User-provided overall size constraint (2026-12-06)
+
+The user sets a maximum concept envelope of **200 × 200 × 200 mm**, with propellers excluded from that envelope. This is a packaging constraint only, not a validated airframe dimension or flight-safety assessment.
+
+For the next drawing revision:
+- Keep the central enclosure and non-propeller exterior features within the stated 200 mm maximum in each axis.
+- Mark propeller swept areas separately and do not count them toward this stated envelope.
+- Show the manual camera cover and support feet in their closed/resting configuration when checking the enclosure envelope.
+- The support-foot clearance remains a preliminary intent ("a few millimetres") and must be shown in the drawing rather than assumed.
+- Exact structural members, motor mounting geometry, propulsion clearances, battery installation and flight performance are not specified by this document. Do not infer or manufacture them from the packaging limit.
