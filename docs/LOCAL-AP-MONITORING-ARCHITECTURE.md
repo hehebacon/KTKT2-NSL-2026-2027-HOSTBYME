@@ -140,3 +140,13 @@ Do not implement a controller-specific telemetry parser until these are known:
 - Documented electrical interface and voltage levels.
 
 Do not add cloud relay, remote flight commands, or Wi-Fi-based flight-control fallback to this design.
+
+## 10. Consolidated monitor and enclosure decisions (2026-12-06)
+
+- Companion board target for purchasing research: ESP32-S3 N16R8 CAM with OV2640; exact board revision, camera pin map and electrical requirements must be verified before compiling/flashing camera support.
+- Sensor baseline: BME680 (replaces BME280), GY-521/MPU6050 and INA219. Sensor values remain unavailable until each module is identified, electrically reviewed and integrated.
+- Camera is fixed in the enclosure with a manually operated protective cover. No camera servo is included.
+- Servo/actuator count is zero. Any folding/positioning parts are handled manually while stationary; no powered folding or actuator firmware is included.
+- A few-millimetre support clearance below nearby enclosure protrusions is a preliminary mechanical intent, not a final dimension. It must be dimensioned and checked for stable contact on a flat surface.
+- Cooling fan is optional and deferred until desk temperature testing establishes a need. No wind sensor or gas-specific detector is selected.
+- The priced list remains a desk-monitor BOM only. It is not the aircraft purchase list and does not select propulsion, flight battery, flight controller or RC equipment.
