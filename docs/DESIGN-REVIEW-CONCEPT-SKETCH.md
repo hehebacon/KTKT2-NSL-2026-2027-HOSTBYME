@@ -1,48 +1,59 @@
-# Design Review — LOCALDRONE 1080 Concept Sketch
+# Design Review — LOCALDRONE 1080 Concept
 
-**Source:** User-provided hand-drawn concept sketch.  
-**Review status:** Preliminary visual review only; not a manufacturing drawing or flight-readiness assessment.
+**Source:** User-provided concept sketch and follow-up design decisions.  
+**Status:** Consolidated concept baseline dated 2026-12-06. This is not a manufacturing drawing or flight-readiness assessment.
 
-## 1. Details visible in the sketch
+## 1. Overall concept decisions
 
-- The user confirms a **four-motor** arrangement.
-- Four arm/mount positions are drawn around a central body.
-- Several separate component-layout sketches appear to show possible internal arrangements and enclosure views.
-- A front/side-like enclosure concept is also drawn.
-- The user confirms the circular symbols represent **different kinds of things**, not one single component type. Their exact meanings remain unspecified.
+| Area | Current decision |
+|---|---|
+| Layout | Four-motor concept, as identified by the user |
+| Main enclosure | Central electronics enclosure; exact dimensions/material still need a measured drawing |
+| Folding parts | Manual operation only; no servo or powered folding |
+| Antenna mount | Manual positioning only; follow the selected antenna/board manufacturer's requirements |
+| Camera | OV2640 fixed inside the enclosure |
+| Camera cover | Manual open/remove cover while stationary; no servo |
+| Landing/desk supports | Extend a few millimetres below nearby protruding enclosure features so the enclosure does not touch a flat surface first; exact clearance must be dimensioned and checked for stability |
+| Cooling | Fan optional; defer until temperature measurements show a need |
+| Companion monitor | ESP32-S3 SoftAP and read-only local web UI |
+| Flight-critical control | Outside the monitor subsystem; no flight-control functionality in this repository |
 
-## 2. Latest proposed mechanism concept
+## 2. Sensors and electronics baseline
 
-The user has proposed a **five-servo concept**:
-- Four servo-operated folding mechanisms for parts of the drone (the exact four parts have not yet been identified unambiguously from the sketch).
-- One servo-operated folding antenna mount.
-- The camera is currently intended to remain fixed; no camera pan/tilt servo is included in this five-servo count.
-- One cooling fan is a separate optional item, not a servo.
+- **ESP32-S3 N16R8 CAM + OV2640:** intended companion monitoring board, subject to exact board/revision/pinout verification.
+- **BME680:** selected instead of BME280 for temperature, humidity, pressure and broad VOC/air-quality indication. Not a specific toxic-gas detector.
+- **GY-521 / MPU6050:** motion-sensor demonstration only; not a flight controller or stabilization system.
+- **INA219:** low-voltage desk measurement only; no unreviewed aircraft battery connection.
+- **Four status LEDs and four small buttons:** for the desk monitor prototype.
+- **No wind sensor selected.** Onboard airflow and placement can make wind readings misleading; defer pending a defined use case.
+- **No servo selected.** Servo count is zero.
 
-This is a concept record only. No servo models, torque ratings, power requirements, linkages, hinge geometry, antenna model, or actuator firmware are selected or validated. The antenna's own manufacturer's mounting and orientation requirements must be identified before even a conceptual mount can be finalized. The firmware remains monitor-only and must not operate these mechanisms.
+## 3. Mechanical details still requiring a dimensioned drawing
 
-## 3. Positive design direction
+The sketch does not establish final measurements. Before any physical fabrication, add:
+1. Top, front and side views with units and a consistent front/rear orientation.
+2. Overall width, length and height of the enclosure and supports.
+3. Exact labels for each manually folding part and its hinge direction.
+4. The lowest protruding enclosure feature and the support clearance target (user's intent: a few millimetres).
+5. Camera opening/cover dimensions and a way to access the camera without stressing its cable.
+6. Antenna type and manufacturer's mounting/orientation guidance.
+7. Sensor locations and access for maintenance.
+8. Estimated mass and centre-of-mass review by a qualified adult/mentor.
 
-- Separating the central body from the four arm/mount locations makes the overall concept easier to discuss.
-- Drawing multiple views is a useful start for checking whether components and the enclosure can fit.
-- Keeping the ESP32-S3 monitoring computer and camera as a distinct subsystem supports the existing read-only local Wi-Fi monitoring architecture.
-- Treating the folding mechanisms as a separate mechanical concept keeps the monitor firmware independent from actuation.
+Do not infer the purpose of unlabeled circles or rectangles in the original sketch. Add a legend before assigning them to components.
 
-## 4. Items to resolve before the drawing can become a BOM or CAD model
+## 4. Camera enclosure concept
 
-1. **Symbol legend:** Label every circle and rectangular symbol with its intended function. Until then, no quantity or component model can be assigned.
-2. **Folding-part labels:** Mark exactly which four sections are intended to fold; do not assume the four motor arms are the intended parts.
-3. **Antenna identification:** State whether the antenna belongs to the RC receiver or the Wi-Fi system, and identify its exact type/model. A separate servo is not automatically needed just because RC is used.
-4. **Dimensioned views:** Add top, front, and side views with units, overall envelope, and key mounting dimensions. The photo is not sufficiently clear to treat handwritten dimensions as final.
-5. **Component identification:** Record the exact intended function of each block: companion computer, camera, environmental sensors, indicator, power subsystem, and other modules.
-6. **Access and serviceability:** Show how the camera, USB connector, and removable enclosure sections can be accessed for desk testing and maintenance.
-7. **Mass and space budget:** Record estimated mass and physical envelope per subsystem before any final packaging decision.
-8. **Drawing consistency:** Use matching labels across all views and a single reference orientation (front, rear, left, right).
+The camera remains fixed inside the body. Its protective cover is manually opened or removed only while the model is stationary. No servo, linkage or automatic cover operation is included. Keep the cover clear of the camera lens and cable, and make sure it cannot obstruct ventilation or trap heat.
 
-## 5. Safety and scope boundary
+## 5. Monitor software boundary
 
-This review covers visual organization and the desk-based monitoring subsystem only. It does not validate flight dynamics, structural strength, propulsion, electrical power for flight, or payload performance. Do not treat the concept sketch as approval to build or fly. Keep software validation on a desk with no propellers installed and outputs inhibited, under responsible adult supervision. No actuator-control firmware is included in this branch.
+The ESP32-S3 companion provides local read-only monitoring only. The page may show AP status, uptime, sensor readings after their interfaces are verified, and a camera panel after board-specific camera support is validated. It must not provide arming, throttle, steering, motor tests, actuator commands or flight-mode controls.
 
-## 6. Current conclusion
+## 6. Safety and scope
 
-The four-motor concept can remain the design basis for further **concept refinement**, but the circular symbols, folding-part identities, antenna type, and dimensions need to be documented before they can be translated into a reliable parts list. The current 1,500,000 VND BOM remains limited to the ESP32-S3 local monitor bench prototype.
+This concept review does not validate flight dynamics, structural strength, propulsion, battery sizing, radio range, payload performance or permission to fly. Do not treat the sketch or monitor BOM as approval to build or fly. Software and sensor checks remain desk-based with no propellers and no flight battery, under responsible adult/qualified mentor supervision.
+
+## 7. Current conclusion
+
+The design baseline is now: four-motor concept; manually handled folding parts and antenna; fixed OV2640 camera with a manual cover; zero servos; optional fan; BME680 + MPU6050 + INA219 monitoring sensors; ESP32-S3 local read-only monitor. The remaining work is to document exact dimensions, label the sketch, verify module variants and complete desk validation. The aircraft-specific propulsion and flight-system BOM remains intentionally unselected.
