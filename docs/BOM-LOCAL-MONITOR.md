@@ -1,6 +1,6 @@
 # BOM — LOCALDRONE 1080 Sensor Set
 
-**Revision:** 2026-12-06  
+**Revision:** 2026-12-06 (payload requirement recorded)  
 **Scope:** Sensor modules and their documentation status only.  
 **Purchase status:** No components confirmed purchased.  
 **Camera:** Excluded by school/project rules.
@@ -41,7 +41,7 @@ The stated target is **less than 250 g for the complete drone itself**. Include 
 
 No measured total is currently available.
 
-## 5. Exclusions in this revision
+## 5. Payload interface requirement (documentation placeholder)\n\n| Item | Requirement | Status |\n|---|---|---|\n| Cargo-retention assembly | Must account for the stated 100 g task payload | Requirement recorded only; no mechanism selected or designed; mass and dimensions TBD; teacher / organizer approval required |\n\nInclude the final approved assembly in the complete-system mass measurement. Confirm with the competition organizer which retention approach is permitted before adding a specific design to the project.\n\n## 6. Exclusions in this revision
 
 - Camera and all camera accessories.
 - ESP32-S3 CAM / OV2640 camera board.
@@ -49,9 +49,9 @@ No measured total is currently available.
 - Unrequested indicators, buttons, breadboards and optional bench accessories.
 - Any extra sensors not required by the official project brief.
 
-## 6. Verification checklist
+## 7. Verification checklist
 
-- [ ] Confirm the official sensor requirements with the teacher / project brief.
+- [ ] Confirm the official sensor requirements with the teacher / project brief.\n- [ ] Ask the teacher / organizer what cargo-retention approach is permitted for the 100 g task payload.
 - [ ] Verify the exact PMW3901 module documentation.
 - [ ] Select either VL53L0X or VL53L1X based on the actual module documentation.
 - [ ] Confirm whether TCS34725 or TCRT5000 is required; otherwise omit both.
