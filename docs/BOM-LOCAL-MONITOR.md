@@ -96,3 +96,8 @@ This document does not select or validate motors, ESCs, propellers, flight batte
 - [ ] Unknown readings display as unavailable, never invented.
 - [ ] No servo, actuator, motor, arming or flight-control route exists.
 - [ ] Desk tests use no propellers and no flight battery.
+
+
+## 9. Additional user size constraint
+
+The user-provided maximum concept envelope is **200 × 200 × 200 mm**, excluding propellers. This is a packaging constraint for design documentation only; it does not define motor/propeller placement, structural sizing or a flight-ready aircraft configuration. Propeller swept areas must be shown separately on any future drawing.
