@@ -1,39 +1,34 @@
-# LOCALDRONE 1080 — preliminary electronics CAD
+# LOCALDRONE 1080 — modular electronics enclosure concept
 
-**Status:** layout mock-up only; no physical modules purchased or measured.
+**Status:** preliminary desk-only CAD. No physical modules have been purchased or measured.
 
-## Files
+## Design direction
 
-- `monitor_layout_mockup.scad`: editable OpenSCAD concept for a generic open-top electronics tray and translucent component placeholders.
+The concept is now split into four logical pieces:
 
-## What this model is for
+1. **Outer shell** — protective electronics enclosure.
+2. **Removable carrier** — a flat internal plate that sits on internal ledges.
+3. **Removable lid** — a simple cover; fastening details are intentionally deferred.
+4. **Module placeholders** — translucent blocks showing approximate space reservations.
 
-- Visualizing rough component grouping on a desk.
-- Discussing enclosure packaging before the exact modules are purchased.
-- Replacing placeholder dimensions later with measurements from the actual boards.
+Open `modular_electronics_enclosure.scad` in OpenSCAD and change `view_part` to `"assembly"`, `"shell"`, `"carrier"`, `"lid"` or `"module_blocks"`.
 
-## What it is NOT
+## Important limitations
 
-- Not a final enclosure.
-- Not a verified fit for any ESP32-S3 CAM revision, OV2640 camera, BME280, GY-521/MPU6050 or INA219 breakout.
-- Not a drone frame, arm, motor mount, propeller guard, landing structure or other flight/load-bearing component.
-- Not approved for installation on a flying aircraft.
+- The 120 × 90 × 30 mm outer envelope is a visual starting point only.
+- Every module size is guessed for layout discussion, not taken from a verified datasheet.
+- There are no final PCB holes, clips, screw posts, connector cut-outs or camera opening.
+- This is only an electronics enclosure concept. It is not a drone frame, arm, motor mount, propeller guard, landing structure or flight-rated part.
+- Do not send this preliminary model for a final print or install it on a flying aircraft.
 
-## Provisional assumptions
+## What we need before a fit-check
 
-- Generic tray envelope: 120 × 90 × 28 mm.
-- ESP32-S3 CAM placeholder: 60 × 30 × 12 mm.
-- BME280 placeholder: 30 × 20 × 8 mm.
-- GY-521 placeholder: 22 × 18 × 8 mm.
-- INA219 placeholder: 25 × 20 × 8 mm.
+For each exact module revision, collect the seller/manufacturer drawing or measure:
+- PCB length, width and maximum component height.
+- Hole positions and hole diameters, if present.
+- USB/connector positions and cable clearance.
+- Camera lens location and required unobstructed field of view.
+- Antenna position and clearance.
+- BME280 opening so it can sense ambient air without being trapped inside a sealed pocket.
 
-These values are arbitrary space-reservation blocks, not manufacturer dimensions. They must not be used to order a print or claim compatibility.
-
-## Next revision requires
-
-1. Exact seller links and board revisions for every module.
-2. Manufacturer drawings or physical measurements (including connector and camera-lens positions).
-3. A reviewed desk-only enclosure layout.
-4. Adult/qualified mentor review before a small, non-flight fit-check print.
-
-Keep electronics tests on a desk with no propellers, no flight battery and no actuator outputs.
+After those details are known, update the carrier and make individual removable module trays. Have an adult/qualified mentor review the desk-only prototype before printing.
