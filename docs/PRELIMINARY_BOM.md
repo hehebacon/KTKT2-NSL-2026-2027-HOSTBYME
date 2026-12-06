@@ -1,6 +1,6 @@
 # Preliminary System BOM — LOCALDRONE 1080
 
-**Revision:** 2026-12-06  
+**Revision:** 2026-12-06 (payload-retention item recorded)  
 **Status:** Documentation baseline only; not approved for purchase, assembly or flight.  
 **Camera:** Excluded by school/project rules. No camera, lens opening or camera bracket is part of this revision.  
 **Mass target:** Complete drone below **250 g**, including its own battery, electronics, sensors, enclosure, wiring and accessories. Payload is tracked separately until the official rules clarify whether it counts toward the limit.
@@ -32,7 +32,7 @@ Do not add BME280, MPU6050, INA219, camera modules or other sensors unless the o
 | P1 | Main power source | User-proposed LiPo 2S or 3S | Proposal only; not selected or approved | Requires qualified review of system compatibility and applicable battery safety rules |
 | P2 | Regulated electronics supply | User-proposed BEC 5 V, 3 A | Proposal only; not selected or approved | Input range, output tolerance, continuous rating, thermal behavior and connected-load compatibility are unverified |
 | M1 | Mechanical packaging | Removable sensor enclosure and foldable concept | Concept only | Not a flight structure or validated folding mechanism |
-| A1 | Accessories | Wiring, connectors, fasteners and protective parts | Not itemized | Must be included in final measured mass |
+| A1 | Accessories | Wiring, connectors, fasteners and protective parts | Not itemized | Must be included in final measured mass |\n| L1 | Payload interface | Cargo-retention assembly for the stated 100 g task payload | Requirement placeholder only; no mechanism selected or designed | Mass and dimensions TBD; requires teacher / organizer approval and inclusion in measured mass |
 
 ## 3. Mass budget
 
@@ -46,7 +46,7 @@ Count every item that remains attached to or carried as part of the drone:
 - wiring, connectors and fasteners;
 - enclosure, covers and any folding hardware.
 
-Record the payload separately as **100 g (proposed task payload)** until the official competition rules establish whether payload is included in the 250 g limit. Do not claim compliance using estimated component weights. The final mass must be measured on the complete, configured system with a suitable scale and reviewed against the exact rules.
+Record the payload separately as **100 g (proposed task payload)** until the official competition rules establish whether payload is included in the 250 g limit. Also reserve a BOM line for the **cargo-retention assembly**; its design, mass and dimensions remain TBD and must be reviewed by the teacher / competition organizer. Do not claim compliance using estimated component weights. The final mass must be measured on the complete, configured system with a suitable scale and reviewed against the exact rules.
 
 | Mass record | Value |
 |---|---:|
@@ -64,7 +64,7 @@ Before these items can be considered, a qualified adult mentor must review the m
 ## 5. Open documentation items
 
 - [ ] Obtain the official competition technical rules and confirm the exact 250 g definition.
-- [ ] Confirm whether the 100 g payload is included in the mass limit.
+- [ ] Confirm whether the 100 g payload is included in the mass limit.\n- [ ] Ask the teacher / organizer what cargo-retention method is permitted; record its measured mass only after approval.
 - [ ] Confirm whether the optional TCS34725 / TCRT5000 is actually required.
 - [ ] Obtain exact datasheets and module-board documentation for PMW3901 and the selected ToF module.
 - [ ] Confirm the controller board from the official project requirements.
@@ -78,7 +78,7 @@ Before these items can be considered, a qualified adult mentor must review the m
 - No BME280, MPU6050 or INA219 in the current sensor scope.
 - No additional sensor modules without a requirement in the official brief.
 - No flight-critical component models or assembly instructions are approved by this document.
-- No payload-release mechanism is specified.
+- No payload-retention or payload-release mechanism is specified; the BOM only records that the 100 g task requires an approved way to secure the cargo.
 - The foldable enclosure concept is packaging documentation only, not a validated flight structure.
 
 **Related:** [Sensor / monitor documentation](./BOM-LOCAL-MONITOR.md)
