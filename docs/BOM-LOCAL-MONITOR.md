@@ -27,7 +27,7 @@
 | Cooling fan | Optional; defer until temperature testing shows it is needed | Not in priced cart |
 | Buzzer | Optional | Not required for first prototype |
 | Wind sensor | Not selected | Defer; onboard readings can be distorted by airflow and placement |
-| Gas-specific sensor | Not selected | BME680 VOC indication is not a toxic-gas detector or safety alarm |
+| Gas-specific sensor | Not selected | BME280 does not measure VOCs or identify gases |
 
 ## 2. Desk-monitor purchase list
 
